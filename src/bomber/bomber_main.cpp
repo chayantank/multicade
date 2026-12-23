@@ -141,9 +141,7 @@ void explodeBomb(unsigned long now) {
             if (grid[nx][ny] == 1) break; // Hard wall stops blast
             
             if (grid[nx][ny] >= 2) { // Soft wall, powerup, or exit
-                if (grid[nx][ny] == 2) grid[nx][ny] = 0; // Destroy wall
-                // A blast also destroys a power-up (3) and the exit (4)
-                if (grid[nx][ny] == 3 || grid[nx][ny] == 4) grid[nx][ny] = 0;
+                if (grid[nx][ny] != 4) grid[nx][ny] = 0; // The exit survives, or the level could not be won
                 
                 spawnFlame(nx, ny, now);
                 break; // Flame stops after hitting a block
@@ -194,10 +192,10 @@ void loop() {
         int bottom = (ny + TILE - 2) / TILE;
         
         bool blocked = false;
-        if (grid[left][top] == 1 || grid[left][top] == 2 || grid[left][top] == 3 || grid[left][top] == 4) blocked = true;
-        if (grid[right][top] == 1 || grid[right][top] == 2 || grid[right][top] == 3 || grid[right][top] == 4) blocked = true;
-        if (grid[left][bottom] == 1 || grid[left][bottom] == 2 || grid[left][bottom] == 3 || grid[left][bottom] == 4) blocked = true;
-        if (grid[right][bottom] == 1 || grid[right][bottom] == 2 || grid[right][bottom] == 3 || grid[right][bottom] == 4) blocked = true;
+        if (grid[left][top] == 1 || grid[left][top] == 2) blocked = true;
+        if (grid[right][top] == 1 || grid[right][top] == 2) blocked = true;
+        if (grid[left][bottom] == 1 || grid[left][bottom] == 2) blocked = true;
+        if (grid[right][bottom] == 1 || grid[right][bottom] == 2) blocked = true;
         
         if (!blocked) {
             px = nx;
