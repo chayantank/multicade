@@ -28,7 +28,7 @@ A massive compilation of 50 unique retro games and mini-games running entirely o
 ## Games Included
 This project includes 50 distinct games ranging from classic arcade titles to physics-based puzzles and rhythm games.
 
-1. Doom (Raycasting)
+1. Doom (Raycasting), ported from [doom-nano](https://github.com/daveruiz/doom-nano)
 2. Tetris
 3. Space Invaders
 4. Pac-Man
@@ -92,3 +92,6 @@ Despite containing 50 completely distinct game loops and physics engines, the ar
 - **Flash Usage:** ~37%
 
 This leaves plenty of room for future expansions!
+
+## Credits
+**Doom** (`src/doom`) is an ESP32 port of [doom-nano](https://github.com/daveruiz/doom-nano) by [daveruiz](https://github.com/daveruiz), a game for the Arduino Uno and Nano. Most of its code is theirs, with display and sound work by [@miracoly](https://github.com/miracoli). The port to the ESP32 and the joystick controls are mine.
