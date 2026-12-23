@@ -1,6 +1,6 @@
-# ESP32 Multicade - 50 Games in 1! 🎮
+# ESP32 Multicade: 51 small games
 
-A massive compilation of 50 unique retro games and mini-games running entirely on a single ESP32 microcontroller with an SSD1306 OLED display.
+51 small games on one ESP32 with a 128×64 OLED screen, a joystick and a buzzer. Most are my versions of well-known games. One is chess against a minimax computer player.
 
 ## Hardware Requirements
 - **ESP32 Development Board**
@@ -26,7 +26,7 @@ A massive compilation of 50 unique retro games and mini-games running entirely o
   - **Hold (0.5 seconds):** Toggle Action/Cursor mode in applicable games (like Terraria).
 
 ## Games Included
-This project includes 50 distinct games ranging from classic arcade titles to physics-based puzzles and rhythm games.
+The menu has 51 games, from classic arcade titles to physics-based puzzles and rhythm games.
 
 1. Doom (Raycasting), ported from [doom-nano](https://github.com/daveruiz/doom-nano)
 2. Tetris
@@ -73,11 +73,12 @@ This project includes 50 distinct games ranging from classic arcade titles to ph
 43. Lemmings
 44. Slingshot
 45. Gravity Flip
-46. Tower Def
+46. Minimax Chess
 47. Bounce Classic
 48. Stealth
 49. Qix Capture
 50. Fishing
+51. Tower Defence
 
 ## Building and Flashing
 This project is built using **PlatformIO**. 
@@ -86,12 +87,7 @@ This project is built using **PlatformIO**.
 2. Clone this repository.
 3. Run `pio run -t upload` to build and flash to your ESP32.
 
-### Memory Optimization
-Despite containing 50 completely distinct game loops and physics engines, the architecture is highly optimized:
-- **RAM Usage:** ~16%
-- **Flash Usage:** ~37%
-
-This leaves plenty of room for future expansions!
-
 ## Credits
 **Doom** (`src/doom`) is an ESP32 port of [doom-nano](https://github.com/daveruiz/doom-nano) by [daveruiz](https://github.com/daveruiz), a game for the Arduino Uno and Nano. Most of its code is theirs, with display and sound work by [@miracoly](https://github.com/miracoli). The port to the ESP32 and the joystick controls are mine.
+
+**Sokoban** uses levels from Microban by David W. Skinner.
