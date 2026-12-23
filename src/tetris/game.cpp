@@ -56,7 +56,7 @@ bool game_check_collision(int8_t x, int8_t y, uint8_t type, uint8_t rot) {
         int by = y + r;
         // Wall and floor checks
         if (bx < 0 || bx >= BOARD_W || by >= BOARD_H) return true;
-        // Board collision (skip cells above the board — allows spawning)
+        // Board collision (skip cells above the board, allows spawning)
         if (by >= 0 && game.board[by][bx] != 0) return true;
       }
     }
@@ -161,7 +161,7 @@ uint8_t game_remove_full_lines(uint32_t row_mask) {
       for (int x = 0; x < BOARD_W; x++) {
         game.board[0][x] = 0;
       }
-      // Also shift the mask down!
+      // Also shift the mask down
       row_mask = (row_mask & ~((1UL << (y + 1)) - 1)) | ((row_mask & ((1UL << y) - 1)) << 1);
       y++;  // Re-check this row (now has content from above)
     }
@@ -176,7 +176,6 @@ uint8_t game_remove_full_lines(uint32_t row_mask) {
     int new_level = (game.linesCleared / LINES_PER_LEVEL) + 1;
     if (new_level > game.level) {
       game.level = new_level;
-      // You could trigger a level up sound/animation here if desired!
     }
   }
 

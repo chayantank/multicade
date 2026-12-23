@@ -150,7 +150,7 @@ void loopPlaying() {
           pieceLanded = true;
           landedTime = millis();
         } else if (millis() - landedTime >= LOCK_DELAY_MS) {
-          // Lock delay expired — lock the piece
+          // Lock delay expired, lock the piece
           game_lock_piece();
           
           uint32_t full_lines = game_get_full_lines();

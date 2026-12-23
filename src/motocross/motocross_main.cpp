@@ -275,7 +275,7 @@ void loop() {
         display_render();
         
         // Game Over condition?
-        // Let's say if you hit 500 score, you win.
+        // 500 points win the game
         if (score >= 500) {
             state = STATE_GAMEOVER;
             stateTimer = now;

@@ -90,7 +90,7 @@ void setupLevel() {
     }
     
     // For higher levels, remove some dead ends to create loops (Braid Maze)
-    // This makes it much more misleading!
+    // Loops make the maze harder
     if (level > 3) {
         int deadEndRemovals = (level - 3) * 50; // More loops on higher levels
         for(int i=0; i<deadEndRemovals; i++) {
@@ -104,7 +104,7 @@ void setupLevel() {
                 if (grid[rx][ry-1] != 0) paths++;
                 if (grid[rx][ry+1] != 0) paths++;
                 if (paths == 2) {
-                    grid[rx][ry] = 1; // Carve loop!
+                    grid[rx][ry] = 1; // Carve loop
                 }
             }
         }

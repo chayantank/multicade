@@ -122,7 +122,7 @@ void loop() {
             for(int n=0; n<MAX_NOTES; n++) {
                 if (notes[n].active && notes[n].lane == i) {
                     if (abs(notes[n].y - HIT_Y) <= HIT_WINDOW) {
-                        // HIT!
+                        // HIT
                         notes[n].active = false;
                         combo++;
                         if (combo > maxCombo) maxCombo = combo;

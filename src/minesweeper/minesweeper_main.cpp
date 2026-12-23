@@ -73,7 +73,7 @@ void generateMines(int excludeX, int excludeY) {
         int ry = random(0, ROWS);
         
         // Don't place on the first click tile, or immediate neighbors if possible
-        // Actually, just ensuring it's not the exact clicked tile is enough for basic Minesweeper
+        // Only the clicked tile is kept free of mines
         if (rx == excludeX && ry == excludeY) continue;
         
         if (!grid[rx][ry].isMine) {

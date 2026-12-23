@@ -61,10 +61,7 @@ bool input_button() {
     }
     prev_pressed = pressed;
 
-    // Return true if it was just released, so it acts like a trigger
-    // Actually, we want to know if it was just pressed for regular attacks, 
-    // or we can use just_released to execute attacks on release (allowing charge checking).
-    // Let's use just_released for all attacks.
+    // Attacks happen on release, so that a long press can charge
     return just_released;
 }
 

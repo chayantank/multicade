@@ -64,7 +64,7 @@ void input_update() {
   res_left = false;
   if (raw_left) {
     if (!prev_raw_left) {
-      // Just pressed — fire immediately
+      // Just pressed, fire immediately
       res_left = true;
       hold_start_left = now;
       last_fire_left = now;

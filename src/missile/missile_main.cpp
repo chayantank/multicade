@@ -242,7 +242,7 @@ void loop() {
                         if (dx*dx + dy*dy <= expls[e].r * expls[e].r) {
                             miss[i].active = false;
                             score += 10 * wave;
-                            spawnExplosion(miss[i].x, miss[i].y, 8.0f); // Chain reaction!
+                            spawnExplosion(miss[i].x, miss[i].y, 8.0f); // Chain reaction
                             break;
                         }
                     }

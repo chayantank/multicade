@@ -58,7 +58,7 @@ static void drawBlock(int8_t col, int8_t row, bool filled) {
 
 // ─── Board Border ─────────────────────────────────────
 void display_render_border() {
-  // Use all 64 pixels! 
+  // Use all 64 pixels 
   // Outer border at 0 and 63
   oled.drawRect(0, 0, 64, VISIBLE_ROWS * BLOCK_H + 2, WHITE);
   // Inner border at 1 and 62 (touches the blocks at X=2 and X=61)
@@ -114,7 +114,7 @@ void display_render_hud() {
   oled.print(F("SCR:"));
   oled.print(game.score);
 
-  // Level — right side of line 1
+  // Level, right side of line 1
   oled.setCursor(40, HUD_Y + 5);
   oled.print(F("LVL:"));
   oled.print(game.level);
@@ -234,7 +234,7 @@ void display_game_over_frame() {
 
   // Shaking text effect (shakes for the first 1.5 seconds)
   int shake_x = 0;
-  if ((t % 2000) < 1500) { // Since we don't have a start time, we'll just have it occasionally glitch!
+  if ((t % 2000) < 1500) { // Flickers now and then
     shake_x = (t % 100 < 50) ? 1 : -1;
   }
 

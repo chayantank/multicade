@@ -142,9 +142,7 @@ void explodeBomb(unsigned long now) {
             
             if (grid[nx][ny] >= 2) { // Soft wall, powerup, or exit
                 if (grid[nx][ny] == 2) grid[nx][ny] = 0; // Destroy wall
-                // If it was an exit or powerup, reveal it by removing the soft shell (actually, my logic replaced it). 
-                // Let's refine: If we hit 3 or 4, do we destroy them? In real Bomberman, hitting powerups destroys them!
-                // To keep it simple, hitting 3/4 destroys them too.
+                // A blast also destroys a power-up (3) and the exit (4)
                 if (grid[nx][ny] == 3 || grid[nx][ny] == 4) grid[nx][ny] = 0;
                 
                 spawnFlame(nx, ny, now);
@@ -210,10 +208,7 @@ void loop() {
         int ctx = (px + TILE/2) / TILE;
         int cty = (py + TILE/2) / TILE;
         
-        // If the grid was previously 3 or 4 but is now empty because it was blown up, we can't collect it.
-        // Wait, if grid holds 3 or 4 directly, they block movement!
-        // Ah, in Bomberman, powerups don't block movement. 
-        // Let's change collision logic: 3 and 4 do NOT block movement.
+        // 3 is a power-up, 4 the exit
         
         if (grid[ctx][cty] == 3) {
             blastRadius++;

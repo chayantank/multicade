@@ -88,7 +88,7 @@ void loop() {
     // Win check
     if (!moving && abs(bx - holeX) < holeR && abs(by - holeY) < holeR) {
         display_clear();
-        drawText(30, 20, "HOLE IN ONE!"); // Actually just hole completed
+        drawText(30, 20, "HOLE IN ONE!"); // Shown for every finished hole
         drawText(30, 30, "STROKES:");
         drawText(85, 30, strokes);
         display_render();

@@ -123,14 +123,14 @@ void loop() {
             ammo--;
             showHitMarker = true;
             hitMarkerTimer = now;
-            tone(BUZZER_PIN, 150, 50); // Bang!
+            tone(BUZZER_PIN, 150, 50); // Bang
             
             // Check hits
             for(int i=0; i<MAX_DUCKS; i++) {
                 if (ducks[i].active && ducks[i].animState < 2) {
                     // Duck hitbox is about 12x12
                     if (abs(cx - ducks[i].x) < 8 && abs(cy - ducks[i].y) < 8) {
-                        ducks[i].animState = 2; // Hit!
+                        ducks[i].animState = 2; // Hit
                         ducks[i].vx = 0;
                         ducks[i].vy = 0;
                         ducks[i].spawnTime = now; // reuse for hit timer

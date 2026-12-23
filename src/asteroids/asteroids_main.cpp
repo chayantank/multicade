@@ -199,7 +199,7 @@ void loopPlaying(float dt) {
                     float bdx = bullets[b].x - asteroids[i].x;
                     float bdy = bullets[b].y - asteroids[i].y;
                     if (bdx*bdx + bdy*bdy < radius*radius) {
-                        // Hit!
+                        // Hit
                         bullets[b].active = false;
                         asteroids[i].active = false;
                         score += (4 - asteroids[i].size) * 10;

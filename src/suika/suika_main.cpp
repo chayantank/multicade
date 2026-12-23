@@ -146,7 +146,7 @@ void loop() {
                     
                     // Check merge
                     if (fruits[i].level == fruits[j].level && fruits[i].level < 6) {
-                        // Merge!
+                        // Merge
                         fruits[i].level++;
                         fruits[i].x = (fruits[i].x + fruits[j].x) / 2.0f;
                         fruits[i].y = (fruits[i].y + fruits[j].y) / 2.0f;

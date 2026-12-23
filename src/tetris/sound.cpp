@@ -129,7 +129,7 @@ void sound_update() {
       n.duration = pgm_read_word(&current_song[song_idx].duration);
       _play_tone(n.freq, n.duration);
     } else {
-      // No melody, no song -> turn off!
+      // No melody, no song -> turn off
       _tone_off();
       tone_playing = false;
     }

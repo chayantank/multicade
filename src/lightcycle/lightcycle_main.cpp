@@ -36,7 +36,7 @@ void initLevel() {
     p1.x = 20; p1.y = 32; p1.dir = 1; p1.alive = true;
     p2.x = 108; p2.y = 32; p2.dir = 3; p2.alive = true;
     
-    // Clear screen and draw arena borders once!
+    // Clear screen and draw arena borders once
     display_clear();
     drawRect(0, ARENA_Y, SCREEN_W, SCREEN_H - ARENA_Y, 1);
     
@@ -190,7 +190,7 @@ void loop() {
         
     } else if (state == STATE_GAMEOVER) {
         if (now - stateTimer > 1000) { // Wait 1 sec before showing text
-            // Don't clear display immediately to show the crash!
+            // Don't clear display immediately to show the crash
             fillRect(20, 20, 88, 24, 0); // Clear a box for text
             drawRect(20, 20, 88, 24, 1);
             
